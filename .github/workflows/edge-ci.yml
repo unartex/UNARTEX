@@ -1,0 +1,107 @@
+# Copyright (C) 2026 The UNARTEX Project
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# The edge extension is optional, so it gets its own workflow: the main CI
+# keeps proving the Python core runs on a clean interpreter with nothing
+# installed, and this one proves the Rust core and the Go binding still
+# agree with that core, vector for vector.
+name: Edge CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "edge/**"
+      - "unartex/denial.py"
+      - "unartex/edge_state.py"
+      - "unartex/core.py"
+      - "unartex/crypto.py"
+      - "tests/test_edge_state.py"
+      - ".github/workflows/edge-ci.yml"
+  pull_request:
+    paths:
+      - "edge/**"
+      - "unartex/denial.py"
+      - "unartex/edge_state.py"
+      - "unartex/core.py"
+      - "unartex/crypto.py"
+      - "tests/test_edge_state.py"
+      - ".github/workflows/edge-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  edge:
+    name: vectors (Python, Rust, Go, C)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The vectors are only proof while they match the reference. If a
+      # grammar rule changed without regenerating them, this diff says so
+      # before Rust and Go get a chance to pass against a stale file.
+      - name: Vectors still match the Python implementation
+        run: |
+          python edge/tools/generate_vectors.py
+          git diff --exit-code edge/vectors.json
+          python -m unittest tests.test_edge_state -v
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Rust core
+        working-directory: edge/rust
+        run: |
+          cargo fmt --check
+          cargo test --release --locked
+          cargo build --release --locked
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache-dependency-path: edge/go/go.mod
+
+      - name: Go binding and middleware
+        working-directory: edge/go
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./... -count=1
+          go build ./...
+
+      # The header is a promise to C hosts, so CI keeps it the same way it
+      # keeps the others: by compiling against it and running the result.
+      - name: C host against the header
+        run: |
+          cat > /tmp/edge-c.c <<'C'
+          #include "unartex_edge.h"
+          #include <stdio.h>
+          #include <string.h>
+          int main(void) {
+              unartex_edge *e = unartex_edge_new_grammar_only(NULL, 0);
+              if (!e || unartex_edge_abi_version() != 1) return 1;
+              unartex_edge_result r;
+              const char *t = "/a/../b";
+              int code = unartex_edge_decide(e, (const uint8_t *)"GET", 3,
+                  (const uint8_t *)t, strlen(t), (const uint8_t *)"HTTP/1.1", 8,
+                  (const uint8_t *)"192.0.2.1", 9, 0, &r);
+              printf("code=%d decision=%d first=%s\n", code, r.decision, r.violations[0]);
+              unartex_edge_free(e);
+              return !(code == 0 && r.decision == UNARTEX_EDGE_REFUSE_GRAMMAR
+                       && r.violation_count == 1
+                       && strcmp(r.violations[0], "dot_segment") == 0);
+          }
+          C
+          gcc -Wall -Wextra -Iedge/include /tmp/edge-c.c \
+            edge/rust/target/release/libunartex_edge.a -ldl -lpthread -lm \
+            -o /tmp/edge-c
+          /tmp/edge-c

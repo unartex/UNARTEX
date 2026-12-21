@@ -30,3 +30,7 @@ unartex-state/
 .vscode/
 *.swp
 .DS_Store
+
+# Edge build output
+edge/rust/target/
+edge/go/*.a

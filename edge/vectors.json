@@ -1,0 +1,4017 @@
+{
+  "version": 1,
+  "generated_by": "edge/tools/generate_vectors.py, from unartex.denial.validate_request and unartex.edge_state (exporter included)",
+  "note": "Fixed published test keys; they authenticate nothing. Regenerate with the script and review the diff.",
+  "gate_public_key_hex": "2543b92ff1095511476adc8369db6ddc933665a11978dda1404ee1066ca9559d",
+  "grammar": [
+    {
+      "name": "valid_root",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_path",
+      "method": "GET",
+      "target": "/index.html",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_query",
+      "method": "POST",
+      "target": "/api/v1/items?x=1&y=2",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_encoded_slash_in_query",
+      "method": "GET",
+      "target": "/search?q=a%2Fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_double_encoded_in_query",
+      "method": "GET",
+      "target": "/r?next=%252fhome",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_backslash_in_query",
+      "method": "GET",
+      "target": "/r?p=C:\\temp",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_empty_segment_in_query",
+      "method": "GET",
+      "target": "/r?u=https://example.com//x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_dot_segments_in_query",
+      "method": "GET",
+      "target": "/r?p=../a/./b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_encoded_nul_in_query",
+      "method": "GET",
+      "target": "/r?x=%00",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_percent_encoded_utf8",
+      "method": "GET",
+      "target": "/caf%C3%A9",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_lowercase_percent",
+      "method": "GET",
+      "target": "/caf%c3%a9",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_encoded_dot_in_filename",
+      "method": "GET",
+      "target": "/file%2etxt",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_triple_dot_segment",
+      "method": "GET",
+      "target": "/a/%2e%2e%2e/b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_dot_lookalikes",
+      "method": "GET",
+      "target": "/..a/a../.../.hidden",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_well_known",
+      "method": "GET",
+      "target": "/.well-known/security.txt",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_double_encoded_space",
+      "method": "GET",
+      "target": "/a%2520b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_options_asterisk",
+      "method": "OPTIONS",
+      "target": "*",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_http2",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/2",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_http3_0",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/3.0",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_no_version",
+      "method": "GET",
+      "target": "/",
+      "version": "",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_empty_query",
+      "method": "GET",
+      "target": "/?",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_double_question",
+      "method": "GET",
+      "target": "/a??b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_exactly_max_target",
+      "method": "GET",
+      "target": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_unreserved",
+      "method": "HEAD",
+      "target": "/a-b_c.d~e",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_semicolon_segment",
+      "method": "GET",
+      "target": "/a/..;/b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_custom_method",
+      "method": "PROPFIND",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "PROPFIND"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_no_allowlist",
+      "method": "TRACE",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": null,
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_empty_allowlist_is_no_allowlist",
+      "method": "TRACE",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "valid_exactly_custom_max",
+      "method": "GET",
+      "target": "/123456789",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 10,
+      "violations": []
+    },
+    {
+      "name": "unicode_length_counts_characters",
+      "method": "GET",
+      "target": "/\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 11,
+      "violations": [
+        "non_ascii_unencoded"
+      ]
+    },
+    {
+      "name": "triple_encoding_not_named_by_grammar",
+      "method": "GET",
+      "target": "/a%25252fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": []
+    },
+    {
+      "name": "method_missing",
+      "method": "",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_one_letter",
+      "method": "G",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_lowercase",
+      "method": "get",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_with_digit",
+      "method": "GET1",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_eleven_letters",
+      "method": "ABCDEFGHIJK",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_with_space",
+      "method": "GE T",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_non_ascii",
+      "method": "G\u00c9T",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token"
+      ]
+    },
+    {
+      "name": "method_ten_letters_not_allowed",
+      "method": "ABCDEFGHIJ",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed"
+      ]
+    },
+    {
+      "name": "method_two_letters_not_allowed",
+      "method": "AB",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed"
+      ]
+    },
+    {
+      "name": "method_trace_not_allowed",
+      "method": "TRACE",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed"
+      ]
+    },
+    {
+      "name": "method_connect_not_allowed",
+      "method": "CONNECT",
+      "target": "example.com:443",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed",
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "method_not_in_custom_allowlist",
+      "method": "POST",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed"
+      ]
+    },
+    {
+      "name": "version_unknown_1_2",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.2",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "version_unknown"
+      ]
+    },
+    {
+      "name": "version_unknown_4",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/4",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "version_unknown"
+      ]
+    },
+    {
+      "name": "version_lowercase",
+      "method": "GET",
+      "target": "/",
+      "version": "http/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "version_unknown"
+      ]
+    },
+    {
+      "name": "version_trailing_space",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1 ",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "version_unknown"
+      ]
+    },
+    {
+      "name": "target_missing",
+      "method": "GET",
+      "target": "",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "target_missing"
+      ]
+    },
+    {
+      "name": "target_missing_after_bad_method_and_version",
+      "method": "get",
+      "target": "",
+      "version": "HTTP/9",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token",
+        "version_unknown",
+        "target_missing"
+      ]
+    },
+    {
+      "name": "target_too_long",
+      "method": "GET",
+      "target": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "target_too_long"
+      ]
+    },
+    {
+      "name": "target_too_long_custom_max",
+      "method": "GET",
+      "target": "/1234567890",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 10,
+      "violations": [
+        "target_too_long"
+      ]
+    },
+    {
+      "name": "target_too_long_max_zero",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 0,
+      "violations": [
+        "target_too_long"
+      ]
+    },
+    {
+      "name": "asterisk_get",
+      "method": "GET",
+      "target": "*",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "asterisk_form"
+      ]
+    },
+    {
+      "name": "asterisk_trace",
+      "method": "TRACE",
+      "target": "*",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_allowed",
+        "asterisk_form"
+      ]
+    },
+    {
+      "name": "asterisk_options_bad_version",
+      "method": "OPTIONS",
+      "target": "*",
+      "version": "HTTP/9",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "version_unknown"
+      ]
+    },
+    {
+      "name": "absolute_form",
+      "method": "GET",
+      "target": "http://example.com/a",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "authority_form",
+      "method": "GET",
+      "target": "example.com:443",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "relative_form",
+      "method": "GET",
+      "target": "a/b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "query_only",
+      "method": "GET",
+      "target": "?x=1",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "double_asterisk",
+      "method": "GET",
+      "target": "**",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "backslash_unc_is_absolute_form_first",
+      "method": "GET",
+      "target": "\\\\server\\share",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "absolute_form_with_fragment_and_bad_percent",
+      "method": "GET",
+      "target": "http://example.com/a%zz#frag",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "fragment_in_request",
+        "bad_percent_encoding",
+        "absolute_or_authority_form"
+      ]
+    },
+    {
+      "name": "control_space",
+      "method": "GET",
+      "target": "/a b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character"
+      ]
+    },
+    {
+      "name": "control_tab",
+      "method": "GET",
+      "target": "/a\tb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character"
+      ]
+    },
+    {
+      "name": "control_nul",
+      "method": "GET",
+      "target": "/a\u0000b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character"
+      ]
+    },
+    {
+      "name": "control_1f",
+      "method": "GET",
+      "target": "/a\u001fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character"
+      ]
+    },
+    {
+      "name": "del_is_control_and_non_ascii",
+      "method": "GET",
+      "target": "/a\u007fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character",
+        "non_ascii_unencoded"
+      ]
+    },
+    {
+      "name": "non_ascii_letter",
+      "method": "GET",
+      "target": "/caf\u00e9",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "non_ascii_unencoded"
+      ]
+    },
+    {
+      "name": "non_ascii_emoji",
+      "method": "GET",
+      "target": "/a\ud83d\ude00b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "non_ascii_unencoded"
+      ]
+    },
+    {
+      "name": "non_ascii_80",
+      "method": "GET",
+      "target": "/a\u0080b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "non_ascii_unencoded"
+      ]
+    },
+    {
+      "name": "fragment",
+      "method": "GET",
+      "target": "/a#frag",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "fragment_in_request"
+      ]
+    },
+    {
+      "name": "fragment_after_query",
+      "method": "GET",
+      "target": "/a?x=1#y",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "fragment_in_request"
+      ]
+    },
+    {
+      "name": "bad_percent_at_end",
+      "method": "GET",
+      "target": "/a%",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "bad_percent_one_digit",
+      "method": "GET",
+      "target": "/a%2",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "bad_percent_letters",
+      "method": "GET",
+      "target": "/a%zz",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "bad_percent_second_digit",
+      "method": "GET",
+      "target": "/a%2g",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "bad_percent_in_query",
+      "method": "GET",
+      "target": "/a?x=%zz",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "bad_percent_double_percent",
+      "method": "GET",
+      "target": "/a%%20b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "backslash_in_path",
+      "method": "GET",
+      "target": "/a\\b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "backslash_in_path"
+      ]
+    },
+    {
+      "name": "empty_segment_root",
+      "method": "GET",
+      "target": "//",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "empty_path_segment"
+      ]
+    },
+    {
+      "name": "empty_segment_middle",
+      "method": "GET",
+      "target": "/a//b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "empty_path_segment"
+      ]
+    },
+    {
+      "name": "empty_segment_trailing",
+      "method": "GET",
+      "target": "/a//",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "empty_path_segment"
+      ]
+    },
+    {
+      "name": "empty_segment_before_query",
+      "method": "GET",
+      "target": "//?x=1",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "empty_path_segment"
+      ]
+    },
+    {
+      "name": "encoded_nul_in_path",
+      "method": "GET",
+      "target": "/a%00b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "encoded_structure_in_path"
+      ]
+    },
+    {
+      "name": "encoded_slash_lower",
+      "method": "GET",
+      "target": "/a%2fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "encoded_structure_in_path"
+      ]
+    },
+    {
+      "name": "encoded_slash_upper",
+      "method": "GET",
+      "target": "/a%2Fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "encoded_structure_in_path"
+      ]
+    },
+    {
+      "name": "encoded_backslash",
+      "method": "GET",
+      "target": "/a%5Cb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "encoded_structure_in_path"
+      ]
+    },
+    {
+      "name": "double_encoded_nul",
+      "method": "GET",
+      "target": "/a%2500b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "double_encoding_in_path"
+      ]
+    },
+    {
+      "name": "double_encoded_dot",
+      "method": "GET",
+      "target": "/a%252eb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "double_encoding_in_path"
+      ]
+    },
+    {
+      "name": "double_encoded_slash",
+      "method": "GET",
+      "target": "/a%252fb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "double_encoding_in_path"
+      ]
+    },
+    {
+      "name": "double_encoded_backslash_upper",
+      "method": "GET",
+      "target": "/a%255Cb",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "double_encoding_in_path"
+      ]
+    },
+    {
+      "name": "dot_segment_single",
+      "method": "GET",
+      "target": "/a/./b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_double",
+      "method": "GET",
+      "target": "/a/../b",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_trailing",
+      "method": "GET",
+      "target": "/a/.",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_encoded",
+      "method": "GET",
+      "target": "/%2e%2e/admin",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_encoded_upper",
+      "method": "GET",
+      "target": "/%2E/",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_mixed_left",
+      "method": "GET",
+      "target": "/.%2e/x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "dot_segment_mixed_right",
+      "method": "GET",
+      "target": "/%2e./x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "encoded_dot_bad_percent_neighbour",
+      "method": "GET",
+      "target": "/%%2e%2e/x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "encoded_dot_truncated_neighbour",
+      "method": "GET",
+      "target": "/%2e%2/x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "bad_percent_encoding"
+      ]
+    },
+    {
+      "name": "many_violations_in_order",
+      "method": "get",
+      "target": "/a//..\\%2f%252e%zz b#frag",
+      "version": "HTTP/9",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "method_not_a_token",
+        "version_unknown",
+        "control_character",
+        "fragment_in_request",
+        "bad_percent_encoding",
+        "backslash_in_path",
+        "empty_path_segment",
+        "encoded_structure_in_path",
+        "double_encoding_in_path"
+      ]
+    },
+    {
+      "name": "too_long_and_structural",
+      "method": "GET",
+      "target": "/../aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "target_too_long",
+        "dot_segment"
+      ]
+    },
+    {
+      "name": "control_and_non_ascii_and_fragment",
+      "method": "GET",
+      "target": "/a b\u007f\u00e9#x",
+      "version": "HTTP/1.1",
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "violations": [
+        "control_character",
+        "non_ascii_unencoded",
+        "fragment_in_request"
+      ]
+    }
+  ],
+  "containment": [
+    {
+      "name": "blocked_v4",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "throttled_v4",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.99",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "throttled",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "allow_clean_source",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "allow",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "block_wins_over_throttle",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.50",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "entry_just_before_its_expiry",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "198.51.100.9",
+      "now": 1800000059,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "entry_expired_at_its_expiry",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "198.51.100.9",
+      "now": 1800000060,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "allow",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "blocked_v6_other_spelling",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "2001:0db8:0000:0000:0000:0000:0000:0001",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "v4_mapped_source_not_folded",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "::ffff:203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "allow",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "grammar_refused_even_when_blocked",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/a/../b",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "refuse_grammar",
+        "violations": [
+          "dot_segment"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "name": "grammar_refused_clean_source",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/a%2fb",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "refuse_grammar",
+        "violations": [
+          "encoded_structure_in_path"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "name": "document_just_before_expiry",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000299,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "document_expired_stale_block_not_applied",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000300,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "expired"
+      }
+    },
+    {
+      "name": "mandate_capped_document_still_live",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000120,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000120
+            }
+          ],
+          "throttles": []
+        },
+        "signer": "gate",
+        "sig": "609f23e3e40348abdf3fae5e2ebd53f3a434682513f84aaa79b36719de585627b40a59355812f11d1ea1e37d36f189ec500bd85aa194b77dd0e9557fe92aad0b"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000119,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "expired_mandate_stops_applying",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000120,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000120
+            }
+          ],
+          "throttles": []
+        },
+        "signer": "gate",
+        "sig": "609f23e3e40348abdf3fae5e2ebd53f3a434682513f84aaa79b36719de585627b40a59355812f11d1ea1e37d36f189ec500bd85aa194b77dd0e9557fe92aad0b"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000120,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "expired"
+      }
+    },
+    {
+      "name": "not_yet_valid",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1799999999,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "not_yet_valid"
+      }
+    },
+    {
+      "name": "tampered_payload",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "192.0.2.1",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "name": "tampered_signature",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "0c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "name": "wrong_gate_key",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": "174553b456dddfc6908ecab1c101fe6ab21e2baa0617795b7d43a63482993fd5",
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "bad_signature"
+      }
+    },
+    {
+      "name": "wrong_signer",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "commander",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "wrong_signer"
+      }
+    },
+    {
+      "name": "malformed_json",
+      "document": null,
+      "document_json": "{\"payload\": ",
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_not_an_object",
+      "document": null,
+      "document_json": "[\"gate\"]",
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_missing_field",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_extra_field",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ],
+          "note": "trust me"
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_bad_target",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "not-an-address",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "a9601ee53685346cbaf31fdd84349fc63a91a6e2d6c8849ec134a1aede7f869bed8fa27fd5fed003a7c3c12ee2180588b9fbd41ef655d55c225a1f70f7dbca0a"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_loopback",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "127.0.0.1",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "174410a8125865ec852aed770695a6b621a5688027f7c879d4ad995bf2b9a63481825c157b9a92c11e78818ac29cf9349e319e905aea87e0484953dc6c2dea0a"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_zone_id",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "fe80::1%eth0",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "87c916c975be0e03cd1d80ccd7c9ad9c5cb0fcedf1dcfae62486335fe07246a11042d960c9780a7cdc030842ad4a70e480f010a8e52aa8eebb493cbadfc13904"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_float_timestamp",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300.0,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "5359d8aee712daf9adaf61244e6da8c8ef6eb7f312679636bbe599baff6cb2c1a77d127844650afda84d852d0ac75ce2f8dcc3c001ac64955dd5dd15188aa801"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_bool_timestamp",
+      "document": {
+        "payload": {
+          "issued_at": true,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "02c07e83b64694c62fdebf35cdcc3187173aaf2747dd50a582b66baeb2627302a2a60877c74091cb7f965f0c5170245031af9ce7290393310ea844a7758d0f06"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_empty_mandate_id",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "2bbce2015e94be5e39adba259c36e4716f694dbda4bc4f508713b69008db3595ce29e040b105c5d099e889b6a183cd1076579ae98e9ccd715b3b5fb206f4020a"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_expiry_not_after_issue",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000000,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "f895c23ef7b3bf1ef1ae650234a1019f10529c6175a97777d5fe32afbed67e20af1e0c953a54e21fbd3fdeebd3295f057eb02f7f3c3d3c5acdc789aca3f49601"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_signed_entry_extra_field",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300,
+              "rate": 5
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "f64daaeceb7b044a85e1027743241b6bab80bd1256a06b88f4dbf4052f4bdeb181eb54d8dfca3771c92abdd0f8cf47f38f8e297eccccd57471fde80224488407"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "malformed_short_signature",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b219"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "state_invalid",
+        "violations": [],
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "grammar_refused_even_when_state_invalid",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "0c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/a/../b",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "refuse_grammar",
+        "violations": [
+          "dot_segment"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "name": "grammar_only_allow",
+      "document": null,
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "allow",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "grammar_only_refuse",
+      "document": null,
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "http://example.com/",
+      "version": "HTTP/1.1",
+      "source": "192.0.2.1",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "refuse_grammar",
+        "violations": [
+          "absolute_or_authority_form"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "name": "custom_grammar_with_containment",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4c8cf4949698e53c1fd0c5ddf1c5c237e89e8b25bbe9fb1402bce30e0d85b21906e570ae3333983980b5618d445e2f1b26837cc626cc2cdea67252c568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "TRACE",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.99",
+      "now": 1800000010,
+      "allowed_methods": null,
+      "max_target": 2048,
+      "expected": {
+        "decision": "throttled",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "canonical_escaping_in_mandate_id",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-\"\\\n\t\u0001\u007f\u00e9\ud83d\ude00",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "2a93360e41ab517f88fb6703f2cfef1ed593312fba38ea2440849f9551777b620cf812a48ef266493cdc69edcf294ebc70669aa4b47570d3c2eeabf026866f0f"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    },
+    {
+      "name": "uppercase_signature_hex",
+      "document": {
+        "payload": {
+          "issued_at": 1800000000,
+          "expires_at": 1800000300,
+          "mandate_id": "mandate-vectors01",
+          "blocks": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "198.51.100.9",
+              "expires_at": 1800000060
+            },
+            {
+              "target": "2001:db8::1",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.7",
+              "expires_at": 1800000300
+            }
+          ],
+          "throttles": [
+            {
+              "target": "192.0.2.50",
+              "expires_at": 1800000300
+            },
+            {
+              "target": "203.0.113.99",
+              "expires_at": 1800000300
+            }
+          ]
+        },
+        "signer": "gate",
+        "sig": "4C8CF4949698E53C1FD0C5DDF1C5C237E89E8B25BBE9FB1402BCE30E0D85B21906E570AE3333983980B5618D445E2F1B26837CC626CC2CDEA67252C568838301"
+      },
+      "document_json": null,
+      "gate_public_key_hex": null,
+      "method": "GET",
+      "target": "/",
+      "version": "HTTP/1.1",
+      "source": "203.0.113.7",
+      "now": 1800000010,
+      "allowed_methods": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "max_target": 2048,
+      "expected": {
+        "decision": "blocked",
+        "violations": [],
+        "reason": null
+      }
+    }
+  ]
+}

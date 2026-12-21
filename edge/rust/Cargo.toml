@@ -1,0 +1,34 @@
+# Copyright (C) 2026 The UNARTEX Project
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "unartex-edge"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "The optional UNARTEX edge core: the request grammar and signed-containment check, in one Rust implementation the Go binding wraps."
+repository = "https://github.com/unartex/UNARTEX"
+publish = false
+
+[lib]
+name = "unartex_edge"
+# rlib for Rust hosts and tests, staticlib for the cgo binding. No cdylib:
+# the binding links one archive, and a shared library nobody loads is one
+# more artifact to keep honest.
+crate-type = ["rlib", "staticlib"]
+
+# Two dependencies, pinned exactly, with Cargo.lock beside them. The Python
+# core stays standard-library only; this crate is optional, and even here
+# the surface is a signature verifier and a JSON parser, nothing else.
+# Grammar, canonical JSON, hex, and address handling are this crate's own
+# code or the standard library's, because they're the parts the shared
+# vectors have to pin down.
+[dependencies]
+ed25519-dalek = { version = "=2.1.1", default-features = false, features = ["alloc"] }
+serde_json = "=1.0.128"
+
+[profile.release]
+lto = true
+codegen-units = 1
+# Panics stay unwind, deliberately: the C boundary catches them and returns
+# an error code, which panic=abort would turn into a dead host process.
