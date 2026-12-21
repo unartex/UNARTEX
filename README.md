@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo-lockup.svg" alt="UNARTEX" width="640"></p>
+
 # UNARTEX
 
 **Automated defense that can't be talked into anything.**
