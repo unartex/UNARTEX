@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Test and tooling output
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# UNARTEX state — keys, mandates, audit logs, and containment records.
+# None of this ever belongs in a repository, including by accident.
+unartex-state/
+*-state/
+*.key
+*.pem
+/config.json
+/audit*.jsonl
+/audit*.log
+/blocklist*
+/snapshots/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store

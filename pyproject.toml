@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unartex"
+version = "0.2.0"
+description = "Defensive-only automated containment: read-only watchers, deterministic correlation, a policy gate that signs its verdicts, and reversible actions under a signed mandate. Authorization is never a model."
+readme = "README.md"
+requires-python = ">=3.11"
+# No dependencies, deliberately. UNARTEX runs on the standard library alone,
+# and CI proves that on a clean interpreter.
+dependencies = []
+
+license = { text = "AGPL-3.0-only" }
+
+keywords = [
+    "security",
+    "defensive",
+    "containment",
+    "audit-log",
+    "policy-gate",
+    "agentic",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+
+[project.scripts]
+unartex = "unartex.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["unartex*"]
