@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo-lockup.svg" alt="UNARTEX" width="640"></p>
+<p align="center"><img src="assets/logo-lockup-hero.png" alt="UNARTEX" width="640"></p>
 
 # UNARTEX
 
