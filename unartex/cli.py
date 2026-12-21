@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from ._brand import NAME, TAGLINE, VERSION
-from . import core, denial, first_touch, synthetic
+from . import adapters, core, denial, egress, feedback, first_touch, edge_state, operator, shipping, synthetic
 
 
 def _print_run(out):
@@ -243,6 +243,29 @@ def main(argv=None):
     dk.add_argument("--responses", help="JSON samples you captured; UNARTEX never fetches anything")
     g = sub.add_parser("grammar", help="run one request line through the deterministic grammar")
     g.add_argument("request", help='e.g. "GET /index HTTP/1.1"')
+
+    # v0.3: adapters, egress, shipping, operator path, feedback loop
+    def _state(name, help_):
+        q = sub.add_parser(name, help=help_); q.add_argument("--state", default="~/.unartex"); return q
+    q=_state("adapters","plan or apply firewall/mail/account enforcement of active containment")
+    q.add_argument("--apply", action="store_true", help="actually run it; default is a full dry-run plan")
+    q=_state("egress","outbound destinations judged against your allowlist (read-only)")
+    q=_state("ship","ship signed audit bundles to destinations you configured")
+    q.add_argument("--dry-run", action="store_true")
+    q=_state("doctor","check config, logs, keys, mandate, and chain; changes nothing")
+    q=_state("dry-run","signals and proposals with mandate eligibility; writes nothing")
+    q=_state("report","period report from the signed chain alone"); q.add_argument("--hours",type=int,default=24)
+    q=_state("feedback","chaining signatures and what probing learned"); q.add_argument("--json",action="store_true")
+    q=_state("feedback-graph","incident graph from the signed chain alone")
+    q.add_argument("--json",action="store_true"); q.add_argument("--out")
+    q=_state("edge-export","signed containment document for the Rust/Go edge")
+    q.add_argument("--out"); q.add_argument("--ttl",type=int,default=edge_state.DEFAULT_TTL_SECONDS)
+    q=_state("yield","information yield: what a probe learned from your answers")
+    q=sub.add_parser("discover",help="find candidate logs on this box; prints a config fragment, writes nothing")
+    q=_state("systemd","render hardened systemd service+timer (generated, not installed)")
+    q.add_argument("--out",default="./unartex-systemd"); q.add_argument("--user",default="unartex")
+    q.add_argument("--interval",default="1min"); q.add_argument("--privileged",action="store_true")
+    q.add_argument("--allow-network",action="store_true"); q.add_argument("--post",action="append",default=[])
     a = p.parse_args(argv)
     if a.cmd == "grammar":
         parsed = denial.parse_request_line(a.request)
@@ -278,6 +301,12 @@ def main(argv=None):
         return 1 if any(c["status"] == "fail" for c in checks) else 0
     if a.cmd == "demo":
         return demo(a.state)
+    if a.cmd == "discover":
+        found = operator.discover()
+        for n in found["notes"]: print(n)
+        print(json.dumps(found["config"], indent=2))
+        print("\nPaste what you agree with into config.json. Nothing was written.")
+        return 0
     root = Path(a.state).expanduser()
     if a.cmd == "init":
         if a.remandate and core.State(root).exists():
@@ -354,6 +383,50 @@ def main(argv=None):
         print("Confirm none of those paths is real on your system before installing a snippet. "
               "UNARTEX runs no listener; your server logs the touch and the watcher reads it.")
         return 0
+
+    if a.cmd == "discover":
+        found = operator.discover()
+        for n in found["notes"]: print(n)
+        print(json.dumps(found["config"], indent=2))
+        print("\nPaste what you agree with into config.json. Nothing was written.")
+        return 0
+    if a.cmd == "adapters":
+        rep = adapters.sync_adapters(st, st.config, apply=a.apply)
+        print(json.dumps(rep, indent=2))
+        if not a.apply: print("\nDry run: nothing ran, nothing was written. --apply does it.", file=sys.stderr)
+        return 0 if rep.get("ok", True) else 1
+    if a.cmd == "egress":
+        print(json.dumps(egress.egress_report(st), indent=2)); return 0
+    if a.cmd == "ship":
+        rep = shipping.ship(st, dry_run=a.dry_run); print(json.dumps(rep, indent=2))
+        return 0 if rep.get("ok", True) else 1
+    if a.cmd == "doctor":
+        rep = operator.doctor(st); print(operator.format_doctor(rep)); return 0 if rep["ok"] else 1
+    if a.cmd == "dry-run":
+        print(json.dumps(operator.dry_run(st), indent=2)); return 0
+    if a.cmd == "report":
+        print(operator.report(st, hours=a.hours)); return 0
+    if a.cmd == "feedback":
+        rep = feedback.feedback_report(st)
+        print(json.dumps(rep, indent=2) if a.json else feedback.render_feedback_report(rep)); return 0
+    if a.cmd == "edge-export":
+        doc = edge_state.export_edge_state(st, ttl_seconds=a.ttl)
+        text = json.dumps(doc, indent=2)
+        if a.out: Path(a.out).expanduser().write_text(text+"\n"); print(f"Wrote {a.out}; it stops applying when it expires, so refresh it on a timer.")
+        else: print(text)
+        return 0
+    if a.cmd == "yield":
+        print(json.dumps(feedback.measure_yield(st), indent=2)); return 0
+    if a.cmd == "feedback-graph":
+        graph = feedback.incident_graph(st)
+        if a.out: feedback.export_incident_graph(st, a.out); print(f"Wrote {a.out}")
+        print(feedback.graph_json(graph) if a.json else feedback.render_graph_text(graph)); return 0
+    if a.cmd == "systemd":
+        units = operator.render_systemd(str(root), user=a.user, interval=a.interval,
+            privileged=a.privileged, allow_network=a.allow_network, exec_start_post=tuple(a.post))
+        out = Path(a.out).expanduser(); out.mkdir(parents=True, exist_ok=True)
+        for name, text in units.items(): (out/name).write_text(text)
+        print(f"Wrote {', '.join(units)} to {out}. Generated, not installed; read them first."); return 0
     if a.cmd == "revoke":
         print(f"Revoked. The gate now refuses: {', '.join(core.revoke(st, a.name))}"); return 0
     return 0

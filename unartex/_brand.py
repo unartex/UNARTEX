@@ -8,5 +8,5 @@ this file, the package directory, and the docs -- nothing else in code.
 
 NAME = "UNARTEX"
 CLI_NAME = "unartex"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 TAGLINE = "A defensive agent workforce whose authorization is never a model."

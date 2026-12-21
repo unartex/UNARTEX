@@ -41,7 +41,7 @@ import secrets
 import time
 from pathlib import Path
 
-from . import crypto, first_touch
+from . import crypto, egress, feedback, first_touch
 from ._brand import VERSION
 
 # The complete automated vocabulary. Anything not on this list isn't
@@ -54,16 +54,16 @@ ACTIONS = {
     "snapshot_evidence": "Copy current evidence into the state directory.",
 }
 
-# Deliberate stubs. Each names what a real adapter must prove before it
-# replaces the state-file executor.
+# What enforces, what only verifies, and what remains a stub. Keep this
+# honest: an adapter proven as exact text is not proven against a live kernel.
 ADAPTERS = {
-    "firewall": "STUB: nftables/ufw adapter must prove add, expiry, and reversal in a lab first.",
-    "mail": "STUB: no mail-system adapter; freeze_outbound is a state file your stack can read.",
-    "accounts": "STUB: no directory adapter; suspend_identity is a state file your stack can read.",
+    "firewall": "adapters.py: nftables and iptables/ipset sync of managed sets, dry-run by default, native timeouts. Proven as exact scripts with a fake runner; lab-test before production.",
+    "mail": "adapters.py: Postfix sender-access map from outbound freezes. It will not edit main.cf.",
+    "accounts": "adapters.py: app deny-list, plus opt-in Unix locking for uid>=1000 that unlocks only what it locked.",
     "model": "STUB: no model adapter. The correlator is deterministic rules; a model may later propose, never authorize.",
-    "egress": "STUB: egress watcher not built yet (needs connection telemetry most hosts don't log by default).",
-    "siem": "STUB: audit log is a local signed file; off-box shipping is the operator's rsync/syslog job for now.",
-    "throttle": "STUB: throttle_source is a state file (throttles.json); enforcing a rate at your edge is your wiring, same as the blocklist.",
+    "egress": "egress.py: /proc and flow-log watcher, off until the operator writes an allowlist. UDP without a flow log is invisible.",
+    "siem": "shipping.py: signed incremental audit bundles to a directory, rsync-over-ssh, or syslog destinations the operator configured.",
+    "throttle": "adapters.py: rate limits in the same managed firewall sets; state file remains the seam for other edges.",
     "honeypot_server": "NOT A STUB, A REFUSAL: UNARTEX runs no listener. Your server serves the generated uniform refusal and logs the touch.",
     "denial_enforcement": "VERIFY/GENERATE ONLY: denial.py checks configs and captured responses and generates snippets. It enforces nothing until you install a snippet or call validate_request at your own edge.",
 }
@@ -75,6 +75,8 @@ DEFAULT_CONFIG = {
     "dns_logs": [],
     "mail_logs": [],
     "first_touch": dict(first_touch.DEFAULTS),
+    "feedback": dict(feedback.DEFAULTS),
+    "egress": {**egress.DEFAULTS, "enabled": False},
     "integrity_paths": [],
     "allowed_listen_ports": [],
     "thresholds": {
@@ -346,11 +348,14 @@ WATCHERS = [watch_http, watch_auth, watch_integrity, watch_listeners]
 # Kept as its own list so the demo and the tests can run v0.1's watchers
 # alone and show, with numbers, what they would have missed.
 FIRST_TOUCH_WATCHERS = [first_touch.watch_first_touch]
+# Egress stays quiet until the operator enables an allowlist; feedback
+# reads the same logs as first touch and looks for chaining.
+CONTEXT_WATCHERS = [egress.watch_egress, feedback.watch_feedback]
 
 
 def run_watchers(st):
     signals = []
-    for w in WATCHERS + FIRST_TOUCH_WATCHERS:
+    for w in WATCHERS + FIRST_TOUCH_WATCHERS + CONTEXT_WATCHERS:
         signals.extend(w(st))
     return signals
 
@@ -380,6 +385,19 @@ def correlate(st, signals):
             continue
         if s["strength"] != "strong":
             continue
+        if s["family"] == "feedback" and s["kind"] in ("probe_then_credential_use", "canary_credential_use"):
+            user = s["detail"].get("user") or s["detail"].get("identity")
+            if user:
+                propose("suspend_identity", user, [s])
+            if _is_ip(s["source"]):
+                propose("block_source", s["source"], [s])
+            continue
+        if s["family"] == "feedback" and _is_ip(s["source"]):
+            propose("block_source", s["source"], [s]); continue
+        if s["family"] == "egress":
+            # Egress is our own host talking out. Preserve evidence; freezing
+            # a named account is for mail abuse, and blocking ourselves helps nobody.
+            propose("snapshot_evidence", "local", [s]); continue
         if s["kind"] == "success_after_failures":
             propose("suspend_identity", s["detail"]["user"], [s])
             propose("block_source", s["source"], [s])

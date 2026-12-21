@@ -16,10 +16,14 @@ enumerated, reversible actions with expiry times. A model adapter exists only
 as a documented stub (see below), and even in the design for it, a model may
 propose — it may never authorize or act.
 
-UNARTEX is written in Python using only the standard library. No dependencies,
-no account, no API key, no network calls.
+UNARTEX's core is Python using only the standard library: no dependencies, no
+account, no API key. The core itself makes no network calls; the one exception
+is evidence shipping, which reaches only destinations the operator configured,
+and only when asked. An optional Rust edge core with a Go binding lives in
+`edge/` for request paths at volume — Rust is our own choice there, for speed
+and a strict grammar.
 
-> **Status: v0.2, early and honest about it.** This release proves mechanisms —
+> **Status: v0.3, early and honest about it.** This release proves mechanisms —
 > that watchers detect planted faults, that sub-threshold probing joins across
 > logs into one scored source, that the gate allows and denies correctly, that
 > containment reverses on expiry, and that the audit chain verifies. It has no
@@ -253,6 +257,10 @@ rotate and the chain is the record you can verify.
 | `unartex denial-config --server nginx` | Generate a uniform-refusal snippet (generated, not installed) |
 | `unartex denial-check --config F --responses F` | Verify-only leakage and existence-oracle checks |
 | `unartex grammar "GET / HTTP/1.1"` | Run one request line through the deterministic grammar |
+| `unartex adapters [--apply]` | Firewall/mail/account enforcement plan, or apply it |
+| `unartex egress` / `unartex ship` | Outbound report / signed evidence bundles off-box |
+| `unartex feedback` / `feedback-graph` / `yield` | Chaining, incident graph, information yield |
+| `unartex discover` / `doctor` / `dry-run` / `report` / `systemd` | The operator path |
 
 Full operating detail — configuration, key custody, revocation, and what to do
 when UNARTEX contains something — is in [docs/operating.md](docs/operating.md).
@@ -260,36 +268,55 @@ First touch has its own guide in [docs/first-touch.md](docs/first-touch.md), the
 and the assumptions and failure modes in
 [docs/threat-model.md](docs/threat-model.md).
 
-## What's a stub, and what's verify-only
+## What enforces now, and what remains a stub
 
-Containment writes local state files — a managed blocklist, suspension
-and freeze records — that your existing stack can consume. The following are
-documented stubs, clearly marked in the code, and not functional:
+v0.3 built the seams v0.2 only named. Everything below is real code with
+tests, and everything that can change a host is dry-run by default.
 
-- **Model adapter.** No model runs in this release. The stub defines the interface a
-  future model would sit behind: it may read typed signals and draft
-  proposals, and that's all. Authorization stays with the gate.
-- **Firewall adapter.** UNARTEX maintains the blocklist file; it doesn't push
-  rules into any firewall itself. Wiring the file into your edge is yours to
-  do, deliberately, until an adapter earns trust.
-- **Mail adapter.** `freeze_outbound` records the freeze; enforcing it inside
-  a mail system is not implemented.
-- **Account adapter.** `suspend_identity` records the suspension; applying it
-  in an identity provider or application database is not implemented.
+- **Firewall adapters** (`unartex adapters`). nftables and iptables/ipset
+  sync of managed sets only, with native timeouts, so a block expires even
+  if UNARTEX never runs again. Throttles rate-limit in the same sets. The
+  scripts are proven as exact text with a fake runner, not against a live
+  kernel — lab-test before production, and the docs say so.
+- **Mail and account adapters.** A Postfix sender-access map from outbound
+  freezes (it won't edit main.cf), an application deny-list, and opt-in Unix
+  locking for uid>=1000 that records prior state and unlocks only what it
+  locked. `usermod -L` locks the password; SSH keys may still work unless
+  sshd or PAM says otherwise.
+- **Egress watcher.** /proc and operator flow logs judged against your
+  allowlist: unknown destinations, rare ports, DNS bypass, high volume,
+  canary destinations. Off until you write an allowlist. UDP without a flow
+  log is invisible, plain DNS included.
+- **Off-box evidence shipping** (`unartex ship`). Signed incremental audit
+  bundles to a directory, rsync-over-ssh, or syslog, with heartbeats so
+  silence and "nothing to report" never look the same. A broken chain is
+  refused outright.
+- **Feedback-loop layer** (`unartex feedback`). The mechanism worth denying
+  is a loop: parallel probes feed shared findings, and a planner re-plans
+  from what probing taught it. This layer detects chaining signatures
+  (probe then credential use, broad enumeration then targeted follow-up,
+  parallel-worker shape, canary credential use), measures information yield
+  — identical questions score 0 against uniform refusals — and builds an
+  incident graph from the signed chain alone, so point of origin stays
+  answerable after logs rotate. See [docs/feedback-loop.md](docs/feedback-loop.md).
+- **Operator path.** `discover` finds candidate logs without writing
+  anything, `doctor` checks config, keys, mandate and chain, `dry-run`
+  previews proposals without minting an envelope or burning a nonce,
+  `report` reads the chain, and `systemd` renders hardened units it doesn't
+  install.
+- **Edge extension** (`edge/`). One Rust core holds the request grammar and
+  the containment check; Go binds over it, so there's a single implementation
+  of what counts as a well-formed request. It verifies the signed containment
+  state the Python core exports, decides no authorization of its own, and
+  expired mandates stop applying without anyone asking. Shared test vectors
+  generated from Python assert the same verdicts in every suite.
 
-- **Throttle enforcement.** Same seam as the blocklist: `throttles.json` is
-  real and expiring, and making your edge slow those sources down is your
-  wiring.
-- **Information denial.** Not a stub, a boundary. The grammar enforces only if
-  you call it, the snippets enforce only if you install them, and the checks
-  only verify. UNARTEX doesn't sit in your request path and won't pretend to.
-- **Honeypot serving.** A refusal rather than a stub. UNARTEX runs no
-  listener; your server refuses the path uniformly and logs the touch.
-- **Egress and off-box evidence.** Still direction. The first-touch layer reads
-  inbound logs you point it at, and the chain still lives on one host.
-
-A stub that pretends to work is worse than no feature, so each of these says
-what it is where it lives.
+Still a stub, deliberately: **the model adapter.** No model runs in this
+release. The interface a future model would sit behind lets it read typed
+signals and draft proposals, and that's all; authorization stays with the
+gate. Information denial remains a boundary rather than a stub — the grammar
+enforces only if you call it at your edge — and UNARTEX still runs no
+honeypot listener.
 
 ## What this doesn't prove
 
@@ -322,10 +349,17 @@ This section is part of the product, not fine print.
 - **First touch is early in the attack, not instant in time.** Your run
   interval plus your log freshness is still the floor on response, and a
   surface you didn't point it at isn't watched.
-- **Local state, local trust.** UNARTEX keeps its state, keys, and audit log on
-  one machine. The hash chain makes tampering detectable; it doesn't make it
-  impossible, and an attacker who fully owns the host owns the tool. Off-box
-  evidence shipping is design direction, not a feature yet.
+- **Local state, local trust.** Keys and state live on one machine, and an
+  attacker who fully owns the host owns the tool. Shipping signed bundles
+  off-box makes later tampering detectable against a copy they don't hold;
+  it doesn't make the host trustworthy, and a bundle vouching for its own
+  key proves integrity rather than origin unless you pin the key.
+- **Adapters are proven as text.** Firewall scripts, maps, and commands are
+  asserted exactly with fake runners. No live kernel, Postfix, or sshd was
+  in the loop, so lab-test an adapter before it touches production.
+- **The feedback numbers are synthetic too.** We wrote the chaining
+  scenarios and the detector. Benign cases are kept in the suite permanently,
+  but a prober who read this source can shape around published thresholds.
 - **It's not a SOC, an endpoint agent, or a shield.** It's a narrow,
   inspectable loop: watch, correlate, gate, contain reversibly, record
   verifiably. If you need fleet management or a 24/7 team, this isn't that,

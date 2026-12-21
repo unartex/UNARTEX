@@ -10,6 +10,23 @@ state-file formats will be treated as promises as early as we can manage.
 
 Nothing yet.
 
+## [0.3.0] — 2026-12-20
+
+The comprehensive release: the seams v0.2 named are built, the feedback
+loop a planner depends on is measured and denied, and an optional Rust edge
+core with a Go binding carries the same grammar into a request path.
+
+### Added
+- Enforcement adapters (nftables, iptables/ipset, Postfix, accounts), dry-run by default.
+- Egress watcher and signed off-box evidence shipping with heartbeats.
+- Feedback-loop layer: chaining signatures, information yield, incident graph from the chain alone.
+- Operator path: discover, doctor, true dry run, report, hardened systemd units.
+- Edge extension: one Rust core, thin Go binding, shared test vectors across Python/Rust/Go.
+- CI on Python 3.11-3.13, plus edge CI.
+
+### Changed
+- The defensive-only hygiene test now records its boundary per file: adapters may run the operator's own commands as argv lists, shipping may reach configured destinations, nothing may scan, shell out, or fetch URLs.
+
 ## [0.2.0] — 2026-12-20
 
 First touch: meet the probe where it starts. v0.1 answered a system already

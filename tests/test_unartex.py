@@ -221,9 +221,21 @@ class RepoHygieneTests(unittest.TestCase):
         self.assertEqual(hits, [])
 
     def test_no_offensive_capability(self):
-        code = "\n".join(p.read_text() for p in (REPO / "unartex").glob("*.py"))
-        for token in ("socket.", "urllib", "requests.", "subprocess", "os.system", "nmap"):
-            self.assertNotIn(token, code, f"{token} has no business in a defensive-only tool")
+        # The boundary moved deliberately in v0.3, and this test records where.
+        # Adapters may run the operator's own firewall/mail/account commands as
+        # argv lists, and shipping may reach destinations the operator
+        # configured. Nothing may scan, probe, shell out, or fetch URLs, and
+        # every other module stays clean of all of it.
+        allowed = {"adapters.py": {"subprocess"},
+                   "shipping.py": {"subprocess", "socket."}}
+        for path in (REPO / "unartex").glob("*.py"):
+            code = path.read_text()
+            for token in ("socket.", "urllib", "requests.", "subprocess",
+                          "os.system", "shell=True", "nmap"):
+                if token in allowed.get(path.name, set()):
+                    continue
+                self.assertNotIn(token, code,
+                                 f"{token} has no business in {path.name}")
 
 
 if __name__ == "__main__":
